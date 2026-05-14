@@ -1,0 +1,85 @@
+/* === 无序列表符号自定义（1~6级） === */
+/* 基础样式：所有列表标记共享 */
+body:not(.ul-marker-restore) {
+    --list-bullet-size: 0.5em !important;  /* 符号大小 */
+    --list-marker-color: var(--interactive-accent); /* 将符号颜色改为Obsidian主题色 */
+}
+
+body:not(.ul-marker-restore) .markdown-rendered .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .list-bullet::after {
+    --list-bullet-border-width: calc(var(--list-bullet-size) / 6); /* 边框宽度，可自行调整 */
+    width: var(--list-bullet-size);
+    height: var(--list-bullet-size);
+    background-color: transparent;
+    border: none;
+    box-sizing: border-box; /* 确保边框不改变元素尺寸 */
+}
+
+/* 第1级：实心圆 */
+body:not(.ul-marker-restore) .markdown-rendered .has-list-bullet .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-1.cm-line div.cm-fold-indicator~span.cm-formatting .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-1.cm-line>span.cm-formatting:first-of-type .list-bullet::after {
+    border-radius: 50%;
+    background-color: var(--list-marker-color);
+    border: none;
+    transform: none;
+}
+
+/* 第2级：空心圆 */
+body:not(.ul-marker-restore) .markdown-rendered .has-list-bullet .has-list-bullet .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-2.cm-line div.cm-fold-indicator~span.cm-formatting .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-2.cm-line span.cm-hmd-list-indent~span.cm-formatting .list-bullet::after {
+    border-radius: 50%;
+    background-color: transparent;
+    border: var(--list-bullet-border-width) solid var(--list-marker-color);
+    transform: none;
+}
+
+/* 第3级：实心菱形 */
+body:not(.ul-marker-restore) .markdown-rendered .has-list-bullet .has-list-bullet .has-list-bullet .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-3.cm-line div.cm-fold-indicator~span.cm-formatting .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-3.cm-line span.cm-hmd-list-indent~span.cm-formatting .list-bullet::after {
+    border-radius: 0;
+    background-color: var(--list-marker-color);
+    border: none;
+    transform: rotate(45deg);
+}
+
+/* 第4级：空心菱形 */
+body:not(.ul-marker-restore) .markdown-rendered .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-4.cm-line div.cm-fold-indicator~span.cm-formatting .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-4.cm-line span.cm-hmd-list-indent~span.cm-formatting .list-bullet::after {
+    border-radius: 0;
+    background-color: transparent;
+    border: var(--list-bullet-border-width) solid var(--list-marker-color);
+    transform: rotate(45deg);
+}
+
+/* 第5级：实心方形 */
+body:not(.ul-marker-restore) .markdown-rendered .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-5.cm-line div.cm-fold-indicator~span.cm-formatting .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-5.cm-line span.cm-hmd-list-indent~span.cm-formatting .list-bullet::after {
+    border-radius: 0;
+    background-color: var(--list-marker-color);
+    border: none;
+    transform: none;
+}
+
+/* 第6级：空心方形 */
+body:not(.ul-marker-restore) .markdown-rendered .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-6.cm-line div.cm-fold-indicator~span.cm-formatting .list-bullet::after,
+body:not(.ul-marker-restore) .markdown-source-view.mod-cm6 .HyperMD-list-line.HyperMD-list-line-6.cm-line span.cm-hmd-list-indent~span.cm-formatting .list-bullet::after {
+    border-radius: 0;
+    background-color: transparent;
+    border: var(--list-bullet-border-width) solid var(--list-marker-color);
+    transform: none;
+}
+
+/* 更深层级（≥7）默认采用第1级实心圆样式（可选） */
+body:not(.ul-marker-restore) .markdown-rendered .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .has-list-bullet .list-bullet::after {
+    border-radius: 50%;
+    background-color: var(--list-marker-color);
+    border: none;
+    transform: none;
+}
+
